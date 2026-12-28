@@ -6,8 +6,9 @@ import { HeroBackdrop } from "./Motion";
 import { ProjectCards } from "./ProjectCards";
 
 /** The projects on the homepage. The first one gets the wide card. */
-const featured = ["virtual-sensors", "system-validation-assistant", "sumo-agent-studio", "multi-agent-v-cycle"];
-const personal = ["this-website", "hermes-agents", "overtime", "vehicle-counting"];
+const featured = ["virtual-sensors", "system-validation-assistant", "this-website"];
+const more = ["sumo-agent-studio", "multi-agent-v-cycle", "traffic-simulation-copilot"];
+const personal = ["hermes-agents", "overtime", "vehicle-counting"];
 
 export function HomePage({ lang }: { lang: Lang }) {
   const { home, nav, meta } = text[lang];
@@ -63,6 +64,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <Link href={link(lang, "/work")}>{home.allProjects}</Link>
           </div>
           <ProjectCards lang={lang} slugs={featured} />
+          <ProjectCards lang={lang} slugs={more} small />
         </section>
 
         <section className="robot" id="robot">

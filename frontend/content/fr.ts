@@ -40,6 +40,12 @@ export const fr: Text = {
         tools: "LangGraph, IPG CarMaker, Simulink",
       },
       {
+        slug: "this-website",
+        name: "Ce site, et AImine",
+        text: "Un portfolio à qui poser des questions. Mon jumeau numérique répond à partir de mes documents, et ses réponses sont vérifiées avant que vous les lisiez.",
+        tools: "Next.js, FastAPI, LangGraph, Claude Code",
+      },
+      {
         slug: "multi-agent-v-cycle",
         name: "Cycle en V multi-agent",
         text: "Des agents qui accompagnent l'ingénierie critique, des exigences à la validation, avec des ingénieurs aux commandes.",
@@ -76,12 +82,6 @@ export const fr: Text = {
         tools: "Higgsfield, Kling, C#, FFmpeg",
       },
       {
-        slug: "this-website",
-        name: "Ce site, et AImine",
-        text: "Un portfolio à qui poser des questions. Mon jumeau numérique répond à partir de mes documents, et ses réponses sont vérifiées avant que vous les lisiez.",
-        tools: "Next.js, FastAPI, LangGraph, Claude Code",
-      },
-      {
         slug: "vehicle-counting",
         name: "Compter les voitures dans une vidéo",
         text: "On trace une ligne sur la route, et un petit outil Python compte ce qui la franchit, par type de véhicule.",
@@ -106,7 +106,7 @@ export const fr: Text = {
     play: "Relancer l'arrière-plan",
     personal: {
       title: "Sur mon temps libre",
-      intro: "Deux assistants, une pub pour le café, un compteur de voitures et le site que vous lisez.",
+      intro: "Deux assistants, une pub pour le café et un compteur de voitures.",
       remotion: "Je travaille aussi sur des skills IA pour créer des vidéos avec Remotion.",
     },
     start: {
@@ -263,13 +263,20 @@ export const fr: Text = {
       url: `${reply}capteurs-virtuels-forces-roue`,
     },
     fit: {
-      title: "Le faire tenir dans une voiture",
-      text: "Un modèle précis ne sert à rien s'il répond trop tard. L'ordinateur d'une voiture a peu de mémoire et quelques millisecondes pour répondre : un grand modèle doit d'abord rétrécir. Trois techniques aident :",
+      title: "Le plus dur : le mettre dans une voiture",
+      text: "Le transformer était le modèle le plus précis sur ce trajet, et aussi le plus difficile à mettre dans une voiture. Un modèle qui répond trop tard ne sert à rien, aussi bon soit-il. Trois choses bloquent :",
+      limits: [
+        ["La mémoire.", "L'ordinateur d'une voiture en a peu, et un grand modèle n'y tient pas."],
+        ["Le temps.", "Il a quelques millisecondes pour répondre, à chaque fois."],
+        ["La portabilité.", "Certaines opérations qui marchent en Python ne sont pas prises en charge quand le modèle passe en C++."],
+      ],
+      shrink: "Le modèle doit donc d'abord rétrécir. Trois techniques aident :",
       items: [
         ["L'élagage", "retire les connexions qui comptent peu."],
         ["La quantification", "stocke les nombres sur 8 bits pour économiser la mémoire."],
         ["La distillation", "entraîne un petit modèle à imiter un grand."],
       ],
+      end: "À partir de là, ce n'est plus seulement un problème de machine learning, mais d'ingénierie système. Mon démonstrateur tourne en simulation, donc cette étape reste devant lui.",
     },
     stage: "Amine sur scène à Tech Show Paris, le doigt pointé vers la courbe qui compare les modèles",
     part: {

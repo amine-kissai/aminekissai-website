@@ -44,6 +44,13 @@ export const en: Record<string, Article> = {
           "If the requirement doesn't give the allowed delay, a number made up by the model would quietly become a new engineering requirement. The useful output there is a draft test, with the missing decision made visible.",
         ],
       },
+      {
+        title: "What was hard",
+        text: [
+          "The tools were hard to make. An agent only acts through the tools it's given, so the whole chain depends on them.",
+          "The small language model that ran locally was the other difficulty. Sometimes it just didn't work correctly.",
+        ],
+      },
     ],
     reply: { label: "Read the article on reply.com, in French", url: `${reply}system-validation-assistant` },
   },

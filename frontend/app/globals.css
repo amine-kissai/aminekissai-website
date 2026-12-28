@@ -330,26 +330,29 @@ button:disabled {
 .projects.small {
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 }
-/* Four cards: one wide, then three. */
+.work .projects.small {
+  margin-top: 28px;
+}
+/* The three main projects: one wide card, then two. */
 @media (min-width: 1000px) {
-  .work .projects {
+  .personal .projects {
     grid-template-columns: repeat(3, 1fr);
   }
-  .work .project:first-child {
+  .work .projects:not(.small) .project:first-child {
     grid-column: 1 / -1;
     flex-direction: row;
   }
-  .work .project:first-child .picture {
+  .work .projects:not(.small) .project:first-child .picture {
     flex: 1.5;
   }
-  .work .project:first-child > div:last-child {
+  .work .projects:not(.small) .project:first-child > div:last-child {
     justify-content: center;
     padding: 32px 36px;
   }
-  .work .project:first-child h3 {
+  .work .projects:not(.small) .project:first-child h3 {
     font-size: 30px;
   }
-  .work .project:first-child .read {
+  .work .projects:not(.small) .project:first-child .read {
     margin-top: 0;
   }
 }

@@ -44,6 +44,13 @@ export const fr: Record<string, Article> = {
           "Si l'exigence ne donne pas le délai autorisé, un chiffre inventé par le modèle deviendrait discrètement une nouvelle exigence. Dans ce cas, le bon résultat est un brouillon de test, où la décision manquante est bien visible.",
         ],
       },
+      {
+        title: "Ce qui a été difficile",
+        text: [
+          "Les outils ont été difficiles à construire. Un agent n'agit qu'à travers ceux qu'on lui donne, donc toute la chaîne en dépend.",
+          "L'autre difficulté, c'était le petit modèle de langage qui tournait en local. Parfois, il ne fonctionnait tout simplement pas correctement.",
+        ],
+      },
     ],
     reply: { label: "Lire l'article sur reply.com", url: `${reply}system-validation-assistant` },
   },
