@@ -332,7 +332,7 @@ export const fr: Text = {
         ["Décembre 2026", "Membre du jury à CentraleSupélec pour le Reply Student Clash, sur des agents IA au service des étudiants.", `${post}7538917471110529024/`],
         ["Novembre 2026", "Tech Show Paris, « Physical AI en pratique : des signaux physiques aux capteurs virtuels »", `${post}7530680020332118017/`],
         ["Mai 2026", "Webinaire « From Chatbots to Deep Agents ». Ce qui change quand un agent doit travailler longtemps : planification, sous-agents, mémoire et contexte. Je l'ai montré avec un agent d'analyse concurrentielle construit avec DeepAgents, de LangChain.", `${post}7455244049852219393/`],
-        ["2025", "Membre du jury à CentraleSupélec pour le Reply Student Clash.", "https://lnkd.in/p/eYvn_ZFN"],
+        ["Novembre 2025", "Membre du jury à CentraleSupélec pour le Reply Student Clash, sur des agents IA pour la santé. Les étudiants avaient quelques heures pour passer d'une idée à un prototype.", "https://lnkd.in/p/eYvn_ZFN"],
       ],
       link: "Voir le post",
     },

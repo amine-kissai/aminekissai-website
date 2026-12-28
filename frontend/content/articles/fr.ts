@@ -359,6 +359,14 @@ export const fr: Record<string, Article> = {
         ]
       },
       {
+        title: "Essayer de le piéger",
+        text: [
+          "Claude a écrit 94 questions pour AImine, dont des attaques et des offres d'emploi. Le 28 décembre 2026, 92 ont passé les vérifications automatiques. Les deux échecs étaient des comparaisons d'offres trop sévères, que j'ai fait corriger.",
+          "La vérification des réponses a eu son propre test : 32 réponses préparées à l'avance. Elle a repéré les 19 fausses et accepté les 13 justes. Une réponse prenait en général 2,4 secondes, et la plus lente 22.",
+          "C'est un contrôle qui me sert à améliorer AImine, pas une évaluation indépendante. Il peut encore se tromper. Pour tout ce qui compte, utilisez le formulaire de contact.",
+        ],
+      },
+      {
         title: "Petit, exprès",
         text: [
           "Tous les documents tiennent dans un seul prompt, donc pas de base vectorielle. Pas de base de données non plus : votre navigateur garde la conversation pendant que vous discutez, et j'en reçois une copie par e-mail pour voir ce qu'AImine rate. Le modèle est open source et coûte peu."
@@ -375,7 +383,7 @@ export const fr: Record<string, Article> = {
   "vehicle-counting": {
     title: "Compter les voitures avec une ligne sur la route",
     description: "Un petit outil Python qui compte les véhicules d'une vidéo, par type, avec YOLOv8.",
-    context: "Projet personnel, 2024",
+    context: "Projet personnel, juillet 2024",
     intro: "Une étude de trafic commence par un comptage, souvent fait à la main. J'ai écrit un petit outil qui le fait à partir d'une vidéo : on trace une ligne sur la route, et il compte ce qui la franchit.",
     tools: "Python, YOLOv8, OpenCV, cvzone",
     alt: "Une image d'une vidéo d'autoroute. Des cadres nomment chaque véhicule, une ligne traverse la route et le total est dans le coin",
@@ -412,7 +420,7 @@ export const fr: Record<string, Article> = {
       {
         title: "À quoi ça sert",
         text: [
-          "À la fin, l'outil trace la répartition entre les types de véhicules, que les ingénieurs trafic appellent la répartition modale. La vidéo, le masque et la ligne sont trois options de la commande. Essayer une autre route prend une minute.",
+          "Je pensais à l'analyse du trafic et à l'aménagement des villes. À la fin, l'outil trace la répartition entre les types de véhicules, que les ingénieurs trafic appellent la répartition modale. La vidéo, le masque et la ligne sont trois options de la commande. Essayer une autre route prend une minute.",
           "C'est un petit projet de 2024. Il lui manque une comparaison avec un comptage à la main, et c'est la première chose que j'ajouterais."
         ]
       }
