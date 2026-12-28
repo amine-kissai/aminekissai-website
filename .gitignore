@@ -1,0 +1,15 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.venv/
+__pycache__/
+.pytest_cache/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+!frontend/.env.development
+frontend/AGENTS.md
+backend/evals/results.md

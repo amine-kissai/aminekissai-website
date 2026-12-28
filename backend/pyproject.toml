@@ -1,0 +1,21 @@
+[project]
+name = "aimine"
+version = "0.1.0"
+description = "AImine, the digital twin on aminekissai.com"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.169,<1",
+    "httpx>=0.28,<1",
+    "langchain-openai>=1.8,<2",
+    "langgraph>=1.3,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "uvicorn>=0.30"]
+
+[tool.vercel]
+entrypoint = "main:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
