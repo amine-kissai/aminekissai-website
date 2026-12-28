@@ -156,7 +156,7 @@ export const fr: Text = {
       checking: "Je vérifie ma réponse…",
       rewriting: "Je corrige ma réponse…",
     },
-    source: "Vérifié avec",
+    source: "Vérifié avec ",
     notice: "Amine reçoit une copie de cette discussion par email. Un fournisseur d'IA externe rédige les réponses.",
     noticeLink: "Confidentialité",
     resting: "Je me repose pour l'instant. Vous pouvez quand même écrire au vrai Amine ici.",

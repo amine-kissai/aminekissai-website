@@ -24,7 +24,7 @@ REPLIES = {
         ),
         "job_box": "Avec plaisir. Collez l'offre ci-dessous et je la compare à ce que j'ai fait.",
         "match": (
-            "Voici chaque exigence, avec ce qu'en disent mes documents. « Non montré » veut "
+            "Voici chaque exigence, avec ce qu'en disent mes documents. « Non montré » veut "
             "seulement dire qu'ils n'en parlent pas, donc n'hésitez pas à me demander."
         ),
         "not_a_job": "Je n'ai pas trouvé d'exigences dans ce texte. Vous voulez en coller un autre ?",
