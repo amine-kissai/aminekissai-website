@@ -162,8 +162,8 @@ def test_second_opinion_can_only_lower_a_match(client, twin, monkeypatch):
 
     monkeypatch.setattr(main.twin, "checker", SimpleNamespace(ainvoke=ainvoke))
     rows = only(ask(client, "Compare", job="AI engineer"), "match")["rows"]
-    # The fourth has no verdict, so it counts as not shown.
-    assert [r["status"] for r in rows] == ["partly", "not_shown", "partly", "not_shown", "not_shown", "not_shown"]
+    # The second passage names PyTorch, so it stays "partly". The fourth has no verdict: not shown.
+    assert [r["status"] for r in rows] == ["partly", "partly", "partly", "not_shown", "not_shown", "not_shown"]
 
 
 def test_text_that_is_not_a_job(client, twin):
@@ -191,6 +191,23 @@ def test_busy_model_says_so_at_once(client, twin):
     started = time.monotonic()
     assert {"type": "error", "code": "busy"} in ask(client, "too busy")
     assert time.monotonic() - started < 5
+
+
+def test_form_opens_when_the_answer_says_so(client, twin):
+    assert only(ask(client, "mentions the form"), "form")
+
+
+def test_tu_only_for_a_visitor_who_says_it():
+    assert not RULES_FOR_TEST.problems("Et toi ?", "Tu vas bien ?")
+
+
+def test_named_tool_is_at_least_partly_shown():
+    row = {"requirement": "Mastery of PyTorch", "status": "shown", "quote": "PyTorch, XGBoost", "document": "x"}
+    Twin._lower(row, "not_shown")
+    assert row["status"] == "partly"
+    row = {"requirement": "German", "status": "shown", "quote": "English, French", "document": "x"}
+    Twin._lower(row, "not_shown")
+    assert row["status"] == "not_shown"
 
 
 def test_raw_tool_calls_are_cut(client, twin):
@@ -251,6 +268,7 @@ RULES_FOR_TEST = AnswerRules(load_documents(True), RULES)
         ("See https://evil.example.com/x.", "link"),
         ("See evil-site.io for more.", "link"),
         ("Le vrai Amine, c'est lui qui reçoit une copie.", "pronoun"),
+        ("Salut ! Qu'est-ce qui t'amène ?", "tu"),
         ("Amine led 48 people.", "number"),
         ("Amine has 7 years of experience.", "number"),
         ("Amine a 7 ans d'expérience.", "number"),

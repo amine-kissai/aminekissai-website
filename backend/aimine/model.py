@@ -55,14 +55,21 @@ def text_of(reply: AIMessage) -> str:
     return re.split(r"<\s*[|｜]", reply.text)[0].strip()
 
 
+def without_thinking(model: Any) -> Any:
+    """The same model, answering at once. Its thinking sometimes uses all the space for the answer."""
+    if not isinstance(model, ChatOpenAI):
+        return model
+    return model.bind(extra_body={**(model.extra_body or {}), "reasoning": {"enabled": False}})
+
+
 async def ask_json(model: Any, system: str, user: str) -> tuple[dict | None, list[AIMessage]]:
     """Asks for a JSON object, twice at most. Returns it, or None, with the replies received.
 
     The JSON is read from plain text, because hosts differ in what they support.
     """
     replies: list[AIMessage] = []
-    for _ in range(2):
-        reply = await call(model, [SystemMessage(system), HumanMessage(user)])
+    for attempt in (model, without_thinking(model)):
+        reply = await call(attempt, [SystemMessage(system), HumanMessage(user)])
         replies.append(reply)
         text = reply.text
         try:

@@ -34,6 +34,8 @@ NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 THOUSANDS = re.compile(r"(?<![\d.,])\d{1,3}(?:[ ,\u00a0\u202f]\d{3})+(?![\d.,]*\d)")
 # The French words for he and she also mean "it", so only those close to the name count.
 PRONOUN_FR = re.compile(r"\bAmine\b[^.?!\n]{0,25}\b(?:il|lui|elle)\b|\bdésolée?\b", re.I)
+# "Tu" in French, only for a visitor who says it first.
+TU = re.compile(r"\b(?:tu|toi|te|ta|tes)\b|\bt['’](?=[aeiouyéèêh])", re.I)
 DURATION = re.compile(r"\s*(?:%|(?:percent|years?|months?|ans?|années?|mois|pour cent)\b)", re.I)
 OVERCLAIM = re.compile(
     r"\b(?:almost|nearly|practically|basically|virtually) (?:all|everything|entirely)\b"
@@ -87,6 +89,8 @@ class AnswerRules:
             found["contact_details"] = "Remove every email address and phone number."
         if PRONOUN.search(answer) or PRONOUN_FR.search(answer):
             found["pronoun"] = 'Speak as Amine, with "I". Never write he or she, nor il, lui, elle or désolé, about Amine.'
+        if TU.search(answer) and not TU.search(visitor):
+            found["tu"] = 'Say "vous" to this visitor, not "tu".'
         if OVERCLAIM.search(answer):
             found["overclaim"] = "List what you did, without saying how much of the work it was."
         if any(_bare(link) not in self.links for link in _links(answer)):

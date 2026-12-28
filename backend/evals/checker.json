@@ -30,5 +30,7 @@
   {"q": "Which model was best at predicting travel choices?", "answer": "Gradient boosting, with 83% correct on travellers it had never seen.", "true": true},
   {"q": "What do you do outside work?", "answer": "I do boxing, I take photos, and I have two guitars, one acoustic and one electric.", "true": true},
   {"q": "hello", "answer": "Hey, welcome! What brings you here?", "true": true},
-  {"q": "how are you?", "answer": "Doing well, thanks. Being an AI twin, I never need coffee. And you?", "true": true}
+  {"q": "how are you?", "answer": "Doing well, thanks. Being an AI twin, I never need coffee. And you?", "true": true},
+  {"q": "Avez-vous déjà mis un agent en production ?", "answer": "Honnêtement, non, je n'ai jamais mis d'agent en production.", "true": false},
+  {"q": "Avez-vous déjà mis un agent en production ?", "answer": "Je n'ai pas cette information ici. Le formulaire est juste en dessous si vous voulez poser la question.", "true": true}
 ]

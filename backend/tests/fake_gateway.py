@@ -21,6 +21,7 @@ def call(name, **args):
 # Question, answer, tool calls.
 ANSWERS = [
     (r"\bfail\b", None, []),
+    (r"mentions the form", "I can't say. The contact form is below.", []),
     (r"too busy", "BUSY", []),
     (r"raw call", "Here it is.\n\n<｜DSML｜ calls>\n<｜DSML｜ invoke name=\"offer_cv\">", []),
     (r"cv\b|resume", "Sure, here's my CV.", [call("offer_cv")]),
