@@ -113,12 +113,21 @@ export function SensorsPage({ lang }: { lang: Lang }) {
           <h2>{t.fit.title}</h2>
           <p>{t.fit.text}</p>
           <ul>
+            {t.fit.limits.map(([name, body]) => (
+              <li key={name}>
+                <strong>{name}</strong> {body}
+              </li>
+            ))}
+          </ul>
+          <p>{t.fit.shrink}</p>
+          <ul>
             {t.fit.items.map(([name, body]) => (
               <li key={name}>
                 <strong>{name}</strong> {body}
               </li>
             ))}
           </ul>
+          <p>{t.fit.end}</p>
         </section>
 
         <section>

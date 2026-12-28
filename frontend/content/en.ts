@@ -38,6 +38,12 @@ export const en = {
         tools: "LangGraph, IPG CarMaker, Simulink",
       },
       {
+        slug: "this-website",
+        name: "This website, and AImine",
+        text: "A portfolio you can ask questions. My digital twin answers from my documents, and its answers are checked before you read them.",
+        tools: "Next.js, FastAPI, LangGraph, Claude Code",
+      },
+      {
         slug: "multi-agent-v-cycle",
         name: "Multi-agent V-cycle",
         text: "Agents that support safety-critical engineering from requirements to validation, with engineers in control.",
@@ -74,12 +80,6 @@ export const en = {
         tools: "Higgsfield, Kling, C#, FFmpeg",
       },
       {
-        slug: "this-website",
-        name: "This website, and AImine",
-        text: "A portfolio you can ask questions. My digital twin answers from my documents, and its answers are checked before you read them.",
-        tools: "Next.js, FastAPI, LangGraph, Claude Code",
-      },
-      {
         slug: "vehicle-counting",
         name: "Counting cars from a video",
         text: "Draw a line across the road, and a small Python tool counts what drives over it, by type of vehicle.",
@@ -104,7 +104,7 @@ export const en = {
     play: "Play the background",
     personal: {
       title: "On my own time",
-      intro: "Two assistants, a coffee commercial, a car counter, and the site you're reading.",
+      intro: "Two assistants, a coffee commercial and a car counter.",
       remotion: "I'm also working on AI skills for making videos with Remotion.",
     },
     start: {
@@ -273,13 +273,20 @@ export const en = {
       url: `${reply}capteurs-virtuels-forces-roue`,
     },
     fit: {
-      title: "Making it fit in a car",
-      text: "An accurate model is no use if it answers too late. A car's computer has little memory and only milliseconds to respond, so a large model has to shrink first. Three techniques help:",
+      title: "The hard part: putting it in a car",
+      text: "The transformer was the most accurate model on that drive, and also the hardest to put in a car. A model that answers too late is no use, however good it is. Three things get in the way:",
+      limits: [
+        ["Memory.", "A car's computer has little of it, and a large model doesn't fit."],
+        ["Time.", "It has a few milliseconds to answer, every time."],
+        ["Portability.", "Some operations that run in Python aren't supported once the model moves to C++."],
+      ],
+      shrink: "So the model has to shrink first. Three techniques help:",
       items: [
         ["Pruning", "removes connections that barely contribute."],
         ["Quantisation", "stores numbers in 8 bits to save memory."],
         ["Distillation", "trains a small model to imitate a large one."],
       ],
+      end: "At that point it stops being only a machine learning problem and becomes a systems engineering one. My demonstrator runs in simulation, so this step is still ahead of it.",
     },
     stage: "Amine on stage at Tech Show Paris, pointing at the chart that compares the models",
     part: {
@@ -342,7 +349,7 @@ export const en = {
         ["December 2026", "Jury member at CentraleSupélec for the Reply Student Clash, on AI agents that help students.", `${post}7538917471110529024/`],
         ["November 2026", "Tech Show Paris, “Physical AI in practice: from physical signals to virtual sensors”", `${post}7530680020332118017/`],
         ["May 2026", "Webinar, “From Chatbots to Deep Agents”. What changes when an agent has to work for a long time: planning, sub-agents, memory and context. I showed it with a competitive analysis agent built with LangChain's DeepAgents.", `${post}7455244049852219393/`],
-        ["2025", "Jury member at CentraleSupélec for the Reply Student Clash.", "https://lnkd.in/p/eYvn_ZFN"],
+        ["November 2025", "Jury member at CentraleSupélec for the Reply Student Clash, on AI agents for healthcare. Students had a few hours to go from an idea to a prototype.", "https://lnkd.in/p/eYvn_ZFN"],
       ],
       link: "See the post",
     },

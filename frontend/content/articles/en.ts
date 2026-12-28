@@ -44,6 +44,13 @@ export const en: Record<string, Article> = {
           "If the requirement doesn't give the allowed delay, a number made up by the model would quietly become a new engineering requirement. The useful output there is a draft test, with the missing decision made visible.",
         ],
       },
+      {
+        title: "What was hard",
+        text: [
+          "The tools were hard to make. An agent only acts through the tools it's given, so the whole chain depends on them.",
+          "The small language model that ran locally was the other difficulty. Sometimes it just didn't work correctly.",
+        ],
+      },
     ],
     reply: { label: "Read the article on reply.com, in French", url: `${reply}system-validation-assistant` },
   },
@@ -359,6 +366,14 @@ export const en: Record<string, Article> = {
         ]
       },
       {
+        title: "Trying to break it",
+        text: [
+          "Claude wrote 94 questions for AImine, including attacks and job descriptions. On 28 December 2026, 92 passed the automatic checks. The two that failed were job comparisons that came out too strict, and I had them fixed.",
+          "The answer check got its own test: 32 answers prepared in advance. It caught all 19 wrong ones and accepted all 13 right ones. A typical answer took 2.4 seconds, and the slowest took 22.",
+          "It's a check I use to improve AImine, not an independent evaluation. It can still get something wrong, so use the contact form for anything important.",
+        ],
+      },
+      {
         title: "Small on purpose",
         text: [
           "All the documents fit in one prompt, so there is no vector database. The site has no database either: your browser keeps the conversation while you chat, and I get a copy by email so I can see what AImine gets wrong. The model is open source and cheap to run."
@@ -375,7 +390,7 @@ export const en: Record<string, Article> = {
   "vehicle-counting": {
     title: "Counting cars with a line across the road",
     description: "A small Python tool that counts vehicles in a video, by type, with YOLOv8.",
-    context: "Personal project, 2024",
+    context: "Personal project, July 2024",
     intro: "Traffic studies start with a count, and someone often does it by hand. I wrote a small tool that does it from a video: draw a line across the road, and it counts what drives over it.",
     tools: "Python, YOLOv8, OpenCV, cvzone",
     alt: "A frame of a motorway video. Boxes name each vehicle, a line crosses the road, and the count is in the corner",
@@ -412,7 +427,7 @@ export const en: Record<string, Article> = {
       {
         title: "What it's good for",
         text: [
-          "At the end, it draws the split between types of vehicle, which traffic engineers call the modal split. The video, the mask and the line are three options on the command line, so trying another road takes a minute.",
+          "I had traffic analysis and urban planning in mind. At the end, the tool draws the split between types of vehicle, which traffic engineers call the modal split. The video, the mask and the line are three options on the command line, so trying another road takes a minute.",
           "It's a small project from 2024. What it still lacks is a comparison with a count by hand, and that would be the first thing to add."
         ]
       }

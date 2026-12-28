@@ -40,6 +40,12 @@ export const fr: Text = {
         tools: "LangGraph, IPG CarMaker, Simulink",
       },
       {
+        slug: "this-website",
+        name: "Ce site, et AImine",
+        text: "Un portfolio à qui poser des questions. Mon jumeau numérique répond à partir de mes documents, et ses réponses sont vérifiées avant que vous les lisiez.",
+        tools: "Next.js, FastAPI, LangGraph, Claude Code",
+      },
+      {
         slug: "multi-agent-v-cycle",
         name: "Cycle en V multi-agent",
         text: "Des agents qui accompagnent l'ingénierie critique, des exigences à la validation, avec des ingénieurs aux commandes.",
@@ -76,12 +82,6 @@ export const fr: Text = {
         tools: "Higgsfield, Kling, C#, FFmpeg",
       },
       {
-        slug: "this-website",
-        name: "Ce site, et AImine",
-        text: "Un portfolio à qui poser des questions. Mon jumeau numérique répond à partir de mes documents, et ses réponses sont vérifiées avant que vous les lisiez.",
-        tools: "Next.js, FastAPI, LangGraph, Claude Code",
-      },
-      {
         slug: "vehicle-counting",
         name: "Compter les voitures dans une vidéo",
         text: "On trace une ligne sur la route, et un petit outil Python compte ce qui la franchit, par type de véhicule.",
@@ -106,7 +106,7 @@ export const fr: Text = {
     play: "Relancer l'arrière-plan",
     personal: {
       title: "Sur mon temps libre",
-      intro: "Deux assistants, une pub pour le café, un compteur de voitures et le site que vous lisez.",
+      intro: "Deux assistants, une pub pour le café et un compteur de voitures.",
       remotion: "Je travaille aussi sur des skills IA pour créer des vidéos avec Remotion.",
     },
     start: {
@@ -156,7 +156,7 @@ export const fr: Text = {
       checking: "Je vérifie ma réponse…",
       rewriting: "Je corrige ma réponse…",
     },
-    source: "Vérifié avec",
+    source: "Vérifié avec ",
     notice: "Amine reçoit une copie de cette discussion par email. Un fournisseur d'IA externe rédige les réponses.",
     noticeLink: "Confidentialité",
     resting: "Je me repose pour l'instant. Vous pouvez quand même écrire au vrai Amine ici.",
@@ -263,13 +263,20 @@ export const fr: Text = {
       url: `${reply}capteurs-virtuels-forces-roue`,
     },
     fit: {
-      title: "Le faire tenir dans une voiture",
-      text: "Un modèle précis ne sert à rien s'il répond trop tard. L'ordinateur d'une voiture a peu de mémoire et quelques millisecondes pour répondre : un grand modèle doit d'abord rétrécir. Trois techniques aident :",
+      title: "Le plus dur : le mettre dans une voiture",
+      text: "Le transformer était le modèle le plus précis sur ce trajet, et aussi le plus difficile à mettre dans une voiture. Un modèle qui répond trop tard ne sert à rien, aussi bon soit-il. Trois choses bloquent :",
+      limits: [
+        ["La mémoire.", "L'ordinateur d'une voiture en a peu, et un grand modèle n'y tient pas."],
+        ["Le temps.", "Il a quelques millisecondes pour répondre, à chaque fois."],
+        ["La portabilité.", "Certaines opérations qui marchent en Python ne sont pas prises en charge quand le modèle passe en C++."],
+      ],
+      shrink: "Le modèle doit donc d'abord rétrécir. Trois techniques aident :",
       items: [
         ["L'élagage", "retire les connexions qui comptent peu."],
         ["La quantification", "stocke les nombres sur 8 bits pour économiser la mémoire."],
         ["La distillation", "entraîne un petit modèle à imiter un grand."],
       ],
+      end: "À partir de là, ce n'est plus seulement un problème de machine learning, mais d'ingénierie système. Mon démonstrateur tourne en simulation, donc cette étape reste devant lui.",
     },
     stage: "Amine sur scène à Tech Show Paris, le doigt pointé vers la courbe qui compare les modèles",
     part: {
@@ -332,7 +339,7 @@ export const fr: Text = {
         ["Décembre 2026", "Membre du jury à CentraleSupélec pour le Reply Student Clash, sur des agents IA au service des étudiants.", `${post}7538917471110529024/`],
         ["Novembre 2026", "Tech Show Paris, « Physical AI en pratique : des signaux physiques aux capteurs virtuels »", `${post}7530680020332118017/`],
         ["Mai 2026", "Webinaire « From Chatbots to Deep Agents ». Ce qui change quand un agent doit travailler longtemps : planification, sous-agents, mémoire et contexte. Je l'ai montré avec un agent d'analyse concurrentielle construit avec DeepAgents, de LangChain.", `${post}7455244049852219393/`],
-        ["2025", "Membre du jury à CentraleSupélec pour le Reply Student Clash.", "https://lnkd.in/p/eYvn_ZFN"],
+        ["Novembre 2025", "Membre du jury à CentraleSupélec pour le Reply Student Clash, sur des agents IA pour la santé. Les étudiants avaient quelques heures pour passer d'une idée à un prototype.", "https://lnkd.in/p/eYvn_ZFN"],
       ],
       link: "Voir le post",
     },
