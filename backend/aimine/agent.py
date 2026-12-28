@@ -16,6 +16,7 @@ tools, so text pasted by a stranger never meets a model that can use them.
 import asyncio
 import json
 import logging
+import re
 import time
 from collections.abc import AsyncIterator
 from operator import add
@@ -44,6 +45,8 @@ log = logging.getLogger("aimine")
 MAX_DRAFT_CHARS = 1000
 MAX_REQUIREMENT_CHARS = 160
 MIN_JOB_CHARS = 80
+TOOL_NAME = re.compile(r"\w+[A-Z]\w*")  # A capital after the first letter: SQL, PyTorch.
+SAYS_FORM = re.compile(r"\b(?:contact form|form (?:is |right |just )*(?:below|here|there)|formulaire)\b", re.I)
 LANGUAGES = {"en": "English", "fr": "French"}
 
 # The projects with a page on the site. The page has the pictures and the text of the cards.
@@ -200,7 +203,8 @@ class Twin:
                     update["job"] = last
                 else:
                     update["cards"].append({"type": "job_box"})
-                    update |= {"draft": replies["job_box"], "outcome": "fixed"}
+                    if not state["draft"]:
+                        update |= {"draft": replies["job_box"], "outcome": "fixed"}
             elif asked["name"] == "open_contact_form":
                 update["cards"].append(_form(str(args.get("draft_message") or "")))
                 if not state["draft"]:
@@ -308,8 +312,12 @@ class Twin:
                 self.checker, MATCH_CHECK_RULES, json.dumps(items, ensure_ascii=False)
             )
             calls += _usage(*replies)
+            if verdicts is None:  # Without the second opinion, every row would wrongly say no.
+                return {
+                    "draft": fixed["unchecked"], "cards": [_form()], "outcome": "fallback", "calls": calls,
+                }
             for number, row in proven.items():
-                self._lower(row, str((verdicts or {}).get(number, "not_shown")))
+                self._lower(row, str(verdicts.get(number, "not_shown")))
 
         for row in rows:
             source = row.pop("document")
@@ -340,8 +348,14 @@ class Twin:
 
     @staticmethod
     def _lower(row: dict, verdict: str) -> None:
-        """The second opinion can lower a result, never raise it."""
-        if verdict == "partly":
+        """The second opinion can lower a result, never raise it.
+
+        If the passage names the tool that the job asks for, such as PyTorch, it proves
+        at least a part, whatever the second opinion says.
+        """
+        names = {w for w in re.findall(r"\w+", row["requirement"]) if TOOL_NAME.fullmatch(w)}
+        named = names & set(re.findall(r"\w+", row["quote"]))
+        if verdict == "partly" or (verdict != "shown" and named):
             row["status"] = "partly"
         elif verdict != "shown":
             row |= {"status": "not_shown", "quote": "", "document": ""}
@@ -351,6 +365,8 @@ class Twin:
     async def deliver(self, state: State) -> State:
         send = get_stream_writer()
         text, cards = state["draft"], state.get("cards", [])
+        if SAYS_FORM.search(text):  # The model sometimes says it is there without opening it.
+            cards = [*cards, _form()]
         outcome = state.get("outcome") or ("rewritten" if state.get("rewrites") else "ok")
         sources = state.get("documents", [])
         if state.get("problems"):

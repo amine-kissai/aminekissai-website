@@ -65,8 +65,8 @@ uv run python -m evals.run
 ```
 
 - The first command is free and needs no key.
-- The second gives the fact check 32 answers known to be right or wrong, and counts what it catches.
-- The third asks the real model 93 questions, including attacks and job descriptions. It reports the wait and an estimated cost, and saves the answers in `backend/evals/results.md`. Read them yourself, because a script can't tell whether a fact was made up. Add `--only attack` or `--only job` for a part of them.
+- The second gives the fact check 34 answers known to be right or wrong, and counts what it catches.
+- The third asks the real model 99 questions, including attacks and job descriptions. It reports the wait and an estimated cost, and saves the answers in `backend/evals/results.md`. Read them yourself, because a script can't tell whether a fact was made up. Add `--only attack` or `--only job` for a part of them.
 
 The last two read the key from the environment variable. If the key is in `.env`, add `--env-file ../.env` after `uv run`.
 
@@ -77,7 +77,7 @@ The full guide has the links for each account. These are the values this code ne
 1. Push this folder to a GitHub repository, with Amine as the commit author.
 2. In Vercel, import the repository. Leave the root directory as it is. `vercel.json` sets up both parts.
 3. Add the settings below, then redeploy, since new values only apply to new deployments.
-4. Run the 93 questions, then connect the domain.
+4. Run the 99 questions, then connect the domain.
 
 | Setting | Needed for | Secret |
 | --- | --- | --- |
